@@ -1,6 +1,6 @@
 {
-    "name": "Ternoa Chaos Net 20210605-fork",
-    "id": "ternoa_chaos_20210605-fork",
+    "name": "Ternoa Chaos Net 20210713",
+    "id": "ternoa_chaos_20210713",
     "chainType": "Live",
     "bootNodes": [
         "/dns/boot1.chaos.ternoa.com/tcp/30333/p2p/12D3KooWRKt7qwGK3XZ3jQGbr9PRL4J1Cv5Fho5sPNZaZ6KvSMJs",
