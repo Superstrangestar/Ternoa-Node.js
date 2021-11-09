@@ -6,7 +6,8 @@ use frame_system::EnsureRoot;
 use sp_core::H256;
 use sp_runtime::traits::{BlakeTwo256, IdentityLookup};
 use sp_runtime::{testing::Header, Perbill};
-use ternoa_primitives::nfts::{NFTData, NFTSeriesDetails, NFTString};
+use ternoa_primitives::nfts::{NFTData, NFTSeriesDetails};
+use ternoa_primitives::ternoa;
 
 type UncheckedExtrinsic = frame_system::mocking::MockUncheckedExtrinsic<Test>;
 type Block = frame_system::mocking::MockBlock<Test>;
@@ -90,6 +91,7 @@ impl pallet_balances::Config for Test {
 parameter_types! {
     pub MaximumSchedulerWeight: Weight = Perbill::from_percent(80) * BlockWeights::get().max_block;
 }
+
 impl pallet_scheduler::Config for Test {
     type Event = Event;
     type Origin = Origin;
@@ -105,6 +107,7 @@ parameter_types! {
     pub const MaxStringLength: u16 = 1000;
     pub const MinStringLength: u16 = 1;
 }
+
 impl ternoa_nfts::Config for Test {
     type Event = Event;
     type WeightInfo = ();
@@ -112,7 +115,9 @@ impl ternoa_nfts::Config for Test {
     type FeesCollector = ();
     type MaxStringLength = MaxStringLength;
     type MinStringLength = MinStringLength;
+    type CapsulesTrait = MockCapsulesTrait;
 }
+
 impl Config for Test {
     type Event = Event;
     type NFTs = NFTs;
@@ -120,6 +125,13 @@ impl Config for Test {
     type PalletsOrigin = OriginCaller;
     type PalletsCall = Call;
     type WeightInfo = ();
+}
+
+pub struct MockCapsulesTrait;
+impl ternoa_common::traits::CapsulesTrait for MockCapsulesTrait {
+    fn is_capsulized(_nft_id: ternoa_primitives::nfts::NFTId) -> bool {
+        todo!()
+    }
 }
 
 // Do not use the `0` account id since this would be the default value
@@ -177,10 +189,14 @@ impl ExtBuilder {
 pub mod help {
     use super::*;
     use frame_support::assert_ok;
-    use ternoa_nfts::traits::LockableNFTs;
+    use ternoa_common::traits::LockableNFTs;
     use ternoa_primitives::nfts::NFTId;
 
-    pub fn create(owner: Origin, ipfs_reference: NFTString, series_id: Option<Vec<u8>>) -> NFTId {
+    pub fn create(
+        owner: Origin,
+        ipfs_reference: ternoa::String,
+        series_id: Option<Vec<u8>>,
+    ) -> NFTId {
         assert_ok!(NFTs::create(owner, ipfs_reference, series_id));
         return NFTs::nft_id_generator() - 1;
     }
