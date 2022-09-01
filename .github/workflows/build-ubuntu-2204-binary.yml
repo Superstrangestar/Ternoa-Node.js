@@ -18,13 +18,13 @@ jobs:
     - uses: actions/checkout@v3
 
     - name: "Build DockerImage"
-      run: podman build -t tchain -f ./dockerimages/ubuntu-2204-dev.Dockerfile .
+      run: podman build -t tchain -f ./dockerimages/ubuntu-2204.Dockerfile .
 
     - name: "Create output folder."
       run: mkdir output
 
     - name: "Run Build Binary Script"
-      run: podman run --rm -v ./output:/output -t tchain /bin/bash .github/dockerimages/build-binary.sh
+      run: podman run --rm -v ./output:/output -t tchain
 
     - name: Upload Artifacts
       uses: actions/upload-artifact@v3
