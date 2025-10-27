@@ -27,7 +27,7 @@ jobs:
       run: podman run --rm -v ./output:/output -t tchain
 
     - name: Upload Artifacts
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v5
       with:
         name: assets-for-download
         path: output
